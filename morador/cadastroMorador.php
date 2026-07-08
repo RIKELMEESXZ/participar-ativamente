@@ -25,7 +25,93 @@
                 Um software feito por <span class="text-emerald-900">cidadãos</span> para <span class="text-emerald-900">cidadãos</span>
             </h1>
         </article>
+        <?php
 
+        $db_host = 'localhost';
+        $db_name = 'participar_ativamente';
+        $db_user = 'root';
+        $db_pass = '';
+
+        $mensagem = "";
+
+        try {
+
+            $pdo = new PDO(
+                "mysql:host=$db_host;dbname=$db_name;charset=utf8mb4",
+                $db_user,
+                $db_pass,
+                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+            );
+        } catch (PDOException $e) {
+
+            die("Erro na conexão: " . $e->getMessage());
+        }
+
+        if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+            $nomeCompleto = trim($_POST["nome"]);
+            $cpf = preg_replace('/\D/', '', $_POST["cpf"]);
+            $telefone = trim($_POST["telefone"]);
+            $email = trim($_POST["email"]);
+            $senha = password_hash($_POST["senha"], PASSWORD_DEFAULT);
+
+            $partes = explode(" ", $nomeCompleto);
+
+            $nome = array_shift($partes);
+            $sobrenome = implode(" ", $partes);
+
+            $verifica = $pdo->prepare("
+        SELECT id_morador
+        FROM morador
+        WHERE cpf = :cpf OR email = :email
+    ");
+
+            $verifica->execute([
+                ":cpf" => $cpf,
+                ":email" => $email
+            ]);
+
+            if ($verifica->rowCount() > 0) {
+
+                $mensagem = "CPF ou e-mail já cadastrado.";
+            } else {
+
+                $stmt = $pdo->prepare("
+            INSERT INTO morador
+            (
+                nome,
+                sobrenome,
+                cpf,
+                telefone,
+                email,
+                senha
+            )
+            VALUES
+            (
+                :nome,
+                :sobrenome,
+                :cpf,
+                :telefone,
+                :email,
+                :senha
+            )
+        ");
+
+                $stmt->execute([
+                    ":nome" => $nome,
+                    ":sobrenome" => $sobrenome,
+                    ":cpf" => $cpf,
+                    ":telefone" => $telefone,
+                    ":email" => $email,
+                    ":senha" => $senha
+                ]);
+
+                header("Location: loginMorador.php");
+                exit;
+            }
+        }
+
+        ?>
 
         <article class="w-full max-w-md">
             <section class="bg-emerald-800 rounded-3xl shadow-xl p-8 text-white">
@@ -34,33 +120,72 @@
                     Cadastro de Cidadão
                 </h2>
 
-                <form action="inicio.php" method="POST" class="space-y-5">
+                <form method="POST" class="space-y-5">
 
-                    <input type="text" placeholder="Nome completo"
-                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900 focus:outline-none">
+                    <input
+                        type="text"
+                        name="nome"
+                        placeholder="Nome completo"
+                        required
+                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900">
 
-                    <input type="text" placeholder="CPF" maxlength="14"
-                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900 focus:outline-none">
+                    <input
+                        type="text"
+                        name="cpf"
+                        maxlength="14"
+                        placeholder="CPF"
+                        required
+                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900">
 
-                    <input type="tel" placeholder="Telefone"
-                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900 focus:outline-none">
+                    <input
+                        type="tel"
+                        name="telefone"
+                        placeholder="Telefone"
+                        required
+                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900">
 
-                    <input type="email" placeholder="Email"
-                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900 focus:outline-none">
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Email"
+                        required
+                        class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900">
 
                     <div class="relative">
-                        <input type="password" id="senha" placeholder="Senha"
-                            class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900 focus:outline-none">
 
-                        <button type="button" onclick="toggleSenha()"
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Senha"
+                            required
+                            class="w-full px-5 py-4 rounded-2xl bg-white text-emerald-900">
+
+                        <button
+                            type="button"
+                            onclick="toggleSenha()"
                             class="absolute right-5 top-1/2 -translate-y-1/2 text-emerald-700">
+
                             <i id="eye" class="fa-solid fa-eye"></i>
+
                         </button>
+
                     </div>
 
-                    <button type="submit"
+                    <?php if ($mensagem): ?>
+
+                        <div class="bg-red-100 text-red-700 p-3 rounded-xl">
+                            <?= $mensagem ?>
+                        </div>
+
+                    <?php endif; ?>
+
+                    <button
+                        type="submit"
                         class="w-full bg-emerald-400 hover:bg-emerald-300 text-emerald-900 font-semibold py-4 rounded-3xl text-lg transition">
+
                         Criar conta
+
                     </button>
 
                 </form>

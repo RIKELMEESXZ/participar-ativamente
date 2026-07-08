@@ -43,12 +43,8 @@
                     </button>
                 </div>
                 <div class="my-8 border-t border-emerald-700"></div>
-                <button onclick="alert('Redirecionando para criar conta...')"
-                    class="w-full bg-emerald-400 hover:bg-emerald-300 text-emerald-900 font-semibold py-4 rounded-3xl text-lg transition">
-                    Criar conta
-                </button>
                 <div class="flex justify-center items-center gap-6 text-sm mt-6">
-                    <a href="#" class="hover:underline">primeira vez? sobre</a>
+                    <a href="morador/sobre.php" class="hover:underline">primeira vez? sobre</a>
                 </div>
             </section>
         </article>

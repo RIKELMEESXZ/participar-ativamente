@@ -13,6 +13,7 @@
         }
     </style>
 </head>
+<?php include('navBar.php') ?>
 
 <body class="bg-gray-50 font-sans">
     <header class="hero-bg text-white py-24">
@@ -39,12 +40,17 @@
                         O <strong>Participar Ativamente</strong> é uma plataforma que permite aos cidadãos registrarem de forma simples e rápida problemas urbanos como buracos nas ruas, falta de iluminação, acúmulo de lixo e outros, facilitando a comunicação com os órgãos públicos responsáveis.
                     </p>
                 </div>
-                <div class="bg-white p-8 rounded-3xl shadow-xl">
-                    <img src="https://images.unsplash.com/photo-1559027615-7c2e4f8d9c3e?q=80&w=800"
-                        alt="Cidade participativa"
-                        class="rounded-2xl w-full">
+                <article class="flex-1 text-center lg:text-left">
+            <section class="flex justify-center lg:justify-start mb-6">
+                <div class="w-96 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 p-4">
+                    <img src="../img/logo.png" class="w-80 h-auto" alt="Logo">
                 </div>
-            </div>
+            </section>
+
+            <h1 class="text-3xl font-bold  mb-2 tracking-tight">
+                Um software feito por <span class="text-emerald-900">cidadãos</span> para <span class="text-emerald-900">cidadãos</span>
+            </h1>
+        </article>
         </section>
 
         <!-- Objetivos -->
@@ -117,7 +123,7 @@
         </section>
 
     </main>
-    <?php require('footer.php') ?>
+    <?php require('../footer.php') ?>
 </body>
 
 </html>

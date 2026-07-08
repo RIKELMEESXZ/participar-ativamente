@@ -33,23 +33,23 @@
                 <div>
                     <h3 class="font-semibold text-lg mb-4">Institucional</h3>
                     <ul class="space-y-2 text-emerald-300">
-                        <li><a href="#" class="hover:text-white">Sobre o Projeto</a></li>
-                        <li><a href="#" class="hover:text-white">Mapa do Site</a></li>
-                        <li><a href="#" class="hover:text-white">Equipe</a></li>
+                        <li><a href="sobre.php" class="hover:text-white">Sobre o Projeto</a></li>
+                        <li><a href="mapa.php" class="hover:text-white">Mapa do Site</a></li>
+                        <li><a href="sobre.php" class="hover:text-white">Equipe</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="font-semibold text-lg mb-4">Se inscreva</h3>
-                    <p class="text-emerald-300 mb-4 text-sm">Receba novidades sobre o sistema e ações na sua cidade</p>
-                    <div class="flex">
-                        <input type="email" placeholder="Seu email"
-                            class="bg-emerald-900 border border-emerald-700 rounded-l-xl px-4 py-3 w-full focus:outline-none">
-                        <button class="bg-emerald-600 hover:bg-emerald-500 px-6 rounded-r-xl">
-                            <i class="fa-regular fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <h3 class="font-semibold text-lg mb-4">Se inscreva</h3>
+    <p class="text-emerald-300 mb-4 text-sm">Receba novidades sobre o sistema e ações na sua cidade</p>
+    <form method="POST" action="/participar-ativamente/enviar_newsletter.php" class="flex">
+    <input type="email" name="email" placeholder="Seu email"
+        class="bg-emerald-900 border border-emerald-700 rounded-l-xl px-4 py-3 w-full focus:outline-none"
+        required>
+    <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 px-6 rounded-r-xl">
+        <i class="fa-regular fa-paper-plane"></i>
+    </button>
+</form>
+</div>
             <div class="border-t border-emerald-900 mt-6 pt-6 text-center text-emerald-400 text-sm">
                 © 2026 Todos os direitos reservados ao Participar Ativamente.
             </div>
